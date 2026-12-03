@@ -9,7 +9,9 @@
 </head>
 
 <script>
-    const nyero_mintak_x = [[1, 1, 1, 0, 0, 0, 0, 0, 0,],
+  //---------------------------------------AMŐBA---------------------------------------//
+  
+  const nyero_mintak_x = [[1, 1, 1, 0, 0, 0, 0, 0, 0,],
                           [0, 0, 0, 1, 1, 1, 0, 0, 0,],
                           [0, 0, 0, 0, 0, 0, 1, 1, 1,],
                           [1, 0, 0, 1, 0, 0, 1, 0, 0,],
@@ -17,8 +19,7 @@
                           [0, 0, 1, 0, 0, 1, 0, 0, 1,],
                           [1, 0, 0, 0, 1, 0, 0, 0, 1,],
                           [0, 0, 1, 0, 1, 0, 1, 0, 0,],
-
-                        ]
+                        ];
     const nyero_mintak_o = [[2, 2, 2, 0, 0, 0, 0, 0, 0,],
                             [0, 0, 0, 2, 2, 2, 0, 0, 0,],
                             [0, 0, 0, 0, 0, 0, 2, 2, 2,],
@@ -26,82 +27,206 @@
                             [0, 2, 0, 0, 2, 0, 0, 2, 0,],
                             [0, 0, 2, 0, 0, 2, 0, 0, 2,],
                             [2, 0, 0, 0, 2, 0, 0, 0, 2,],
-                            [0, 0, 2, 0, 2, 0, 2, 0, 0,]]
+                            [0, 0, 2, 0, 2, 0, 2, 0, 0,]
+                          ];
 
-    let jatekos_jon = 0;
+    let jatekos_jon = 1;
+
+    let jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0,];
+
+    //alert(nyero_mintak_o[1][1]); 
 
   function Amoba(gombszam) {
 
+    let amoba_szoveg = document.getElementById('amoba_szoveg');
 
+    // Megnézi, üres-e a mező ahova kattint a felhasználó 
+    if(jelenlegi_minta[gombszam] == 0)
+      {
+        //Amikor Játékos 1.(x) jön
+        if(jatekos_jon == 1)
+        {
+          document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/circle.jpg')";
+          
+          //Jelenlegi minta mezőjét átállítja X-re a backend-ben
+          jelenlegi_minta[gombszam] = 1;
 
-    
-    
+          //Ciklus a nyerő minták átnézésére
+          //Nyerő minta i. listája
+          for(let i = 0; i <= nyero_mintak_x.length; i++)
+          {
+            //Jelenlegi minta j. mezője
+              for(let j = 0; j <= jelenlegi_minta.length; j++)
+              {
+                //Ha 3 megegyezik azaz Pl: nyero_mintak_x[i] == jelenlegi_minta, akkor nyert az 1.(x) játékos
+                let talalat = 0;
+                let talalat_negyzet = nyero_mintak_x[i][j]
+                //A nyerő mintákban nem nézzük a 0-kat, mivel nem relevánsak a nyerésre
+                if(jelenlegi_minta[j] != 0)
+                {
+                  if(jelenlegi_minta[j] == talalat_negyzet && jelenlegi_minta[j] == 2)
+                    {
+                      talalat++;
+                      if(talalat == 3);
+                        {
+                          //Játék újra kezdődik 
+                          amoba_szoveg.textContent = jatekos_jon + "nyert!";
+                          jatekos_jon = 1;
+                          jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+                        }
+                    }
+                  }
+              }
+          }
+          //Játékos 1 körének vége van
+          jatekos_jon = 2;
+        }
+      
+        //Amikor játékos 2(O) jön
+        else if(jatekos_jon == 2)
+          {
+            document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/cross.png')";
+            
 
-    if(jatekos_jon == 0){
-      document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/circle.jpg')";
-      jatekos_jon = 1;
+            jelenlegi_minta[gombszam] = 2;
+
+            //Ciklus a nyerő minták átnézésére
+            for(let i = 0; i <= nyero_mintak_o.length; i++)
+            {
+                for(let j = 0; j <= jelenlegi_minta.length; j++)
+                {
+                  let talalat = 0;
+                  let talalat_negyzet = nyero_mintak_o[i][j]
+                  if(jelenlegi_minta[j] != 0)
+                  {
+                    if(jelenlegi_minta[j] != 0 && jelenlegi_minta[j] == talalat_negyzet && jelenlegi_minta[j] == 2)
+                      {
+                        talalat++;
+                        if(talalat == 3);
+                          {
+                            amoba_szoveg.textContent = jatekos_jon + "nyert!";
+                            jatekos_jon = 1;
+                            jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+                          }
+                      }
+                    }
+                }
+                    
+              }
+          }
+          jatekos_jon = 1;
+      }
+      //Ha a felhasználó egy már foglalt mezőre kattint
+      else
+      {
+        amoba_szoveg.textContent = jatekos_jon + '. játékos jön\nKattints egy üres mezőre!';
+      }
+
     }
+    
+  //---------------------------------------SZÁM KITALÁLÓ---------------------------------------//
 
-    else{
-      document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/cross.png')";
-      jatekos_jon = 0;
-    }
-    
+  const szam = Math.floor(Math.random() * 98) + 1;
+  function SzamKitalalo() {
+  const szoveg = document.getElementById("szoveg");
+  const tippek_szoveg = document.getElementById('tippek_szoveg');
+  const kisebbnagyobb = document.getElementById("kisebbnagyobb");
 
-    
-    
-    alert(gombszam);
+      let tipp = document.getElementById("tipp").value;
+      
+
+      //alert(szam);
+
+
+      if (tipp != szam) {
+          szoveg.textContent = "Helytelen tipp, próbáld újra!";
+
+          tippek_szoveg.textContent += tipp + "; ";
+      }
+      else{
+          szoveg.textContent = "Tipped helyes!";
+      }
+      if (tipp > szam)
+      {
+          kisebbnagyobb.textContent = "Lentebb"
+      }
+      else if (tipp < szam)
+      {
+          kisebbnagyobb.textContent = "Fentebb"
+      }
+      else
+      {
+          kisebbnagyobb.textContent = "Gratulálok"                                                                  
+      }
   }
 </script>
 
 <body>
-  <div id="doboz">
-    <table>
-      <tr>
-        <td>
-          <button id="negyzet0" onclick="Amoba(0)"></button>
-        </td>
+  <div class="jatekok">
 
-        <td>
-          <button id="negyzet1" onclick="Amoba(1)"></button>
-        </td>
+    <h1>Amőba</h1>
+    <p id="amoba_szoveg">1. játékos jön</p>
+    
+    <!-- Amőba -->
+    <div id="doboz">
+      <table>
+        <!-- 1. sor -->
+        <tr>
+          <td>
+            <button id="negyzet0" onclick="Amoba(0)"></button>
+          </td>
 
-        <td>
-          <button id="negyzet2" onclick="Amoba(2)"></button>
-        </td>
+          <td>
+            <button id="negyzet1" onclick="Amoba(1)"></button>
+          </td>
 
-      </tr>
+          <td>
+            <button id="negyzet2" onclick="Amoba(2)"></button>
+          </td>
 
-      <tr>
-        <td>
-          <button id="negyzet3" onclick="Amoba(3)"></button>
-        </td>
+        </tr>
+        <!-- 2. sor -->
+        <tr>
+          <td>
+            <button id="negyzet3" onclick="Amoba(3)"></button>
+          </td>
 
-        <td>
-          <button id="negyzet4" onclick="Amoba(4)"></button>
-        </td>
+          <td>
+            <button id="negyzet4" onclick="Amoba(4)"></button>
+          </td>
 
-        <td>
-          <button id="negyzet5" onclick="Amoba(5)"></button>
-        </td>
-      </tr>
+          <td>
+            <button id="negyzet5" onclick="Amoba(5)"></button>
+          </td>
+        </tr>
+        <!-- 3. sor -->
+        <tr>
+          <td>
+            <button id="negyzet6" onclick="Amoba(6)"></button>
+          </td>
+          <td>
+            <button id="negyzet7" onclick="Amoba(7)"></button>
+          </td>
+          <td>
+            <button id="negyzet8" onclick="Amoba(8)"></button>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <hr style="overflow: visible;">
+    <p id="szoveg">Találd ki a számot! (1-99)</p>
+    <p id="kisebbnagyobb"></p>
 
-      <tr>
-        <td>
-          <button id="negyzet6" onclick="Amoba(6)"></button>
-        </td>
-        <td>
-          <button id="negyzet7" onclick="Amoba(7)"></button>
-        </td>
-        <td>
-          <button id="negyzet8" onclick="Amoba(8)"></button>
-        </td>
-      </tr>
+    <p id="tippek_szoveg">Tippek : </p>
 
-    </table>
+    <br><input type="number" id="tipp">
 
+    <button onclick="SzamKitalalo()">
+        Tipp
+    </button>
 
   </div>
+
 </body>
 
 </html>

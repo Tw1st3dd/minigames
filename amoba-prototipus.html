@@ -30,17 +30,15 @@
                             [0, 0, 2, 0, 2, 0, 2, 0, 0,]
                           ];
 
-    
-
     let jatekos_jon = 1;
 
     let jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0,];
 
-    //alert(nyero_mintak_o[1][1]); 
+    let amoba_szoveg = document.getElementById('amoba_szoveg');
 
   function Amoba(gombszam) {
 
-    let amoba_szoveg = document.getElementById('amoba_szoveg');
+    
 
     // Megnézi, üres-e a mező ahova kattint a felhasználó 
     if(jelenlegi_minta[gombszam] == 0)
@@ -52,79 +50,89 @@
           
           //Jelenlegi minta mezőjét átállítja X-re a backend-ben
           jelenlegi_minta[gombszam] = 1;
+          NyertEllenorzo(1);
+    }
+  }
 
-          //Ciklus a nyerő minták átnézésére
+    else if(jatekos_jon == 2){
+            document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/circle.jpg')";
+          
+          //Jelenlegi minta mezőjét átállítja X-re a backend-ben
+          jelenlegi_minta[gombszam] = 2;
+          NyertEllenorzo(2);
+    }
+
+    //Ciklus a nyerő minták átnézésére
+
+function NyertEllenorzo(jatekos){
           //Nyerő minta i. listája
-          for(let i = 0; i <= nyero_mintak_x.length; i++)
+          if(jatekos == 1){
+            for(let i = 0; i <= nyero_mintak_x.length; i++)
           {
             //Jelenlegi minta j. mezője
               for(let j = 0; j <= jelenlegi_minta.length; j++)
               {
                 //Ha 3 megegyezik azaz Pl: nyero_mintak_x[i] == jelenlegi_minta, akkor nyert az 1.(x) játékos
                 let talalat = 0;
-                let talalat_negyzet = nyero_mintak_x[j][i]
+                let talalat_negyzet = nyero_mintak_x[i][j]
                 //A nyerő mintákban nem nézzük a 0-kat, mivel nem relevánsak a nyerésre
                 if(jelenlegi_minta[j] != 0)
                 {
                   if(jelenlegi_minta[j] == talalat_negyzet)
                     {
                       talalat++;
+
                       if(talalat == 3);
                         {
                           //Játék újra kezdődik 
                           amoba_szoveg.textContent = jatekos_jon + "nyert!";
-                          jatekos_jon = 1;
+                          jatekos_jon = 0;
                           jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0];
                         }
                     }
                   }
               }
           }
-          //Játékos 1 körének vége van
-          jatekos_jon = 2;
         }
-      
+
         //Amikor játékos 2(O) jön
         else if(jatekos_jon == 2)
           {
-            document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/cross.png')";
-            
+          document.getElementById('negyzet' + gombszam).style.backgroundImage = "url('./kepek/circle.jpg')";
+          
+          jelenlegi_minta[gombszam] = 2;
 
-            jelenlegi_minta[gombszam] = 2;
-
-            //Ciklus a nyerő minták átnézésére
-            for(let i = 0; i <= nyero_mintak_o.length; i++)
-            {
-                for(let j = 0; j <= jelenlegi_minta.length; j++)
+          for(let i = 0; i <= nyero_mintak_o.length; i++)
+          {
+              for(let j = 0; j <= jelenlegi_minta.length; j++)
+              {
+                let talalat = 0;
+                let talalat_negyzet = nyero_mintak_o[i][j]
+                if(jelenlegi_minta[j] != 0)
                 {
-                  let talalat = 0;
-                  let talalat_negyzet = nyero_mintak_o[i][j]
-                  if(jelenlegi_minta[j] != 0)
-                  {
-                    if(jelenlegi_minta[j] != 0 && jelenlegi_minta[j] == talalat_negyzet && jelenlegi_minta[j] == 2)
-                      {
-                        talalat++;
-                        if(talalat == 3);
-                          {
-                            amoba_szoveg.textContent = jatekos_jon + "nyert!";
-                            jatekos_jon = 1;
-                            jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-                          }
-                      }
+                  if(jelenlegi_minta[j] == talalat_negyzet)
+                    {
+                      talalat++;
+
+                      if(talalat == 3);
+                        {
+                          amoba_szoveg.textContent = jatekos_jon + "nyert!";
+                          jatekos_jon = 0;
+                          jelenlegi_minta = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+                        }
                     }
-                }
-                    
+                  }
               }
           }
+        }
           jatekos_jon = 1;
-      }
-      //Ha a felhasználó egy már foglalt mezőre kattint
       else
       {
         amoba_szoveg.textContent = jatekos_jon + '. játékos jön\nKattints egy üres mezőre!';
       }
-
     }
+
+
     
   //---------------------------------------SZÁM KITALÁLÓ---------------------------------------//
 
